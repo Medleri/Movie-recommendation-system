@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Movie Recommendation System</title>
+    <style>
+        body {
+            background: #172033;
+            color: white;
+            font-family: Arial;
+            text-align: center;
+            padding: 50px;
+        }
+        h1 { color: orange; }
+        input, select {
+            padding: 12px;
+            margin: 10px;
+        }
+        button {
+            padding: 12px 20px;
+            background: orange;
+            border: none;
+            cursor: pointer;
+        }
+        li {
+            margin: 12px;
+            list-style: none;
+        }
+    </style>
+</head>
+<body>
+    <h1>Movie Recommendation System</h1>
+    <p>Find movies based on your interests!</p>
+
+    <form method="POST">
+        <input type="text" name="movie"
+               placeholder="Enter movie name" required>
+        <button type="submit">Recommend</button>
+    </form>
+
+    <h2>Recommended Movies</h2>
+    <ul>
+        {% for movie in recommendations %}
+            <li>{{ movie }}</li>
+        {% endfor %}
+    </ul>
+</body>
+</html>
